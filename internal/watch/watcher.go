@@ -60,8 +60,8 @@ func (w *Watcher) Trigger(path string, reason string) {
 	w.mu.RLock()
 	handlers := append([]Handler(nil), w.handlers[path]...)
 	w.mu.RUnlock()
-	if len(handlers) > 0 {
-		handlers[0](ev)
+	for _, h := range handlers {
+		h(ev)
 	}
 }
 
